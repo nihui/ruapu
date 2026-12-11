@@ -22,6 +22,67 @@ const char* const* ruapu_rua();
 #include <stdint.h>
 #include <string.h>
 
+#if defined(__or1k__) || defined(__openrisc__)
+
+// SPR_CPUCFGR bits 5 through 9, in order.
+static const char* const ruapu_or1k_names[] = { "orbis32", "orbis64", "orfpx32", "orfpx64", "orvdx64" };
+enum { ruapu_or1k_count = sizeof(ruapu_or1k_names) / sizeof(ruapu_or1k_names[0]) };
+const char* g_ruapu_isa_supported[ruapu_or1k_count + 1] = { 0 };
+
+#ifdef __linux__
+#include <stdio.h>
+
+static unsigned ruapu_or1k_features(FILE* cpuinfo)
+{
+    unsigned common = (1u << ruapu_or1k_count) - 1;
+    int found = 0;
+    char line[256];
+    while (fgets(line, sizeof(line), cpuinfo))
+    {
+        int pos = 0;
+        sscanf(line, "features :%n", &pos);
+        if (!pos)
+            continue;
+
+        unsigned mask = 0;
+        const char* p = line + pos;
+        while (*p)
+        {
+            p += strspn(p, " \t\r\n");
+            size_t len = strcspn(p, " \t\r\n");
+            for (int i = 0; i < ruapu_or1k_count; i++)
+                if (strlen(ruapu_or1k_names[i]) == len && strncmp(p, ruapu_or1k_names[i], len) == 0)
+                    mask |= 1u << i;
+            p += len;
+        }
+        common &= mask;
+        found = 1;
+    }
+    return found && !ferror(cpuinfo) ? common : 0;
+}
+#endif
+
+void ruapu_init()
+{
+#ifdef __linux__
+    FILE* cpuinfo = fopen("/proc/cpuinfo", "r");
+    unsigned mask = cpuinfo ? ruapu_or1k_features(cpuinfo) : 0;
+    if (cpuinfo)
+        fclose(cpuinfo);
+#else
+    unsigned cpucfgr;
+    asm volatile ("l.mfspr %0, r0, 2" : "=r"(cpucfgr));
+    unsigned mask = cpucfgr >> 5;
+#endif
+    size_t j = 0;
+    for (int i = 0; i < ruapu_or1k_count; i++)
+        if (mask & (1u << i))
+            g_ruapu_isa_supported[j++] = ruapu_or1k_names[i];
+    g_ruapu_isa_supported[j] = 0;
+}
+
+#else // instruction probes
+
 typedef void (*ruapu_some_inst)();
 
 #if defined _WIN32 && (defined(__x86_64__) || defined(_M_X64))
@@ -1042,39 +1103,12 @@ RUAPU_ISAENTRY(xtheadsync)
 RUAPU_ISAENTRY(xtheadvdot)
 RUAPU_ISAENTRY(xtheadvector)
 
-#elif __openrisc__
-RUAPU_ISAENTRY(orbis32)
-RUAPU_ISAENTRY(orbis64)
-RUAPU_ISAENTRY(orfpx32)
-RUAPU_ISAENTRY(orfpx64)
-RUAPU_ISAENTRY(orvdx64)
-
 #endif
 };
 
 #undef RUAPU_ISAENTRY
 
 const char* g_ruapu_isa_supported[sizeof(g_ruapu_isa_map) / sizeof(g_ruapu_isa_map[0]) + 1] = { 0 };
-
-#if defined __openrisc__
-static void ruapu_detect_openrisc_isa()
-{
-    uint32_t value;
-    uint16_t addr = U(0x0000);
-    asm volatile ("l.mfspr %0, r0, %1" : "=r" (value) : "K" (addr));
-    size_t j = 0;
-    for (size_t i = 0; i < sizeof(g_ruapu_isa_map) / sizeof(g_ruapu_isa_map[0]); i++)
-    {
-        int capable = ((value) >> (5 + i)) & 0x1;
-        if (capable)
-        {
-            g_ruapu_isa_supported[j] = g_ruapu_isa_map[i].isa;
-            j++;
-        }
-    }
-    g_ruapu_isa_supported[j] = 0;
-}
-#endif
 
 void ruapu_init()
 {
@@ -1096,8 +1130,6 @@ void ruapu_init()
         }
     }
     g_ruapu_isa_supported[j] = 0;
-#elif defined __openrisc__
-    ruapu_detect_openrisc_isa();
 #else
     // initialize g_ruapu_isa_map for baremetal here, default all zero
     // there is still ruapu_some_XYZ() functions available
@@ -1105,6 +1137,8 @@ void ruapu_init()
 #warning ruapu does not support your baremetal os yet
 #endif
 }
+
+#endif // OpenRISC or instruction probes
 
 int ruapu_supports(const char* isa)
 {
