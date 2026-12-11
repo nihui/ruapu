@@ -13,6 +13,24 @@ permissions:
   contents: read
 
 jobs:
+  openrisc:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Cross-build and test OpenRISC
+      run: |
+        sudo apt-get install -y qemu-user
+        sdk=openrisc--musl--stable-2025.08-1
+        curl -fsSLO "https://toolchains.bootlin.com/downloads/releases/toolchains/openrisc/tarballs/$sdk.tar.xz"
+        echo "fcaa1ed86b5fddfb7c0b2e7ec507a54d4723a0468de466fbbc0331d14d37a3cc  $sdk.tar.xz" | sha256sum -c
+        tar -xf "$sdk.tar.xz"
+        "$sdk/relocate-sdk.sh"
+        cc="$sdk/bin/or1k-linux-gcc"
+        "$cc" -Wall -Werror -static main.c -o ruapu
+        "$cc" -Wall -Werror -U__linux__ -c main.c -o baremetal.o
+        "$cc" -Wall -Werror -static tests/openrisc.c -o openrisc-test
+        qemu-or1k ./openrisc-test
+
   ubuntu:
     runs-on: ubuntu-latest
     steps:

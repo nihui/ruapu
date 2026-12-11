@@ -355,7 +355,7 @@ int main()
     PRINT_ISA_SUPPORT(xtheadvdot)
     PRINT_ISA_SUPPORT(xtheadvector)
 
-#elif __openrisc__
+#elif defined(__or1k__) || defined(__openrisc__)
     PRINT_ISA_SUPPORT(orbis32)
     PRINT_ISA_SUPPORT(orbis64)
     PRINT_ISA_SUPPORT(orfpx32)
