@@ -622,9 +622,7 @@ RUAPU_INSTCODE(xtheadsync, 0x0180000b) // th.sync
 RUAPU_INSTCODE(xtheadvector, 0x32052557) // th.vext.x.v a0,v0,a0
 RUAPU_INSTCODE(xtheadvdot, 0x09757057, 0x8200600b) // vsetvli zero,a0,e32,mf2,tu,ma th.vmaqa.vv v0,v0,v0
 
-RUAPU_INSTCODE(xsmtvmadoti8, 0x0802f057, 0xe200312b) // vmadot v2,v0,v0,i8
 RUAPU_INSTCODE(xsmtvmadoti4, 0xc200312b) // vmadot v2,v0,v0,i4
-RUAPU_INSTCODE(xsmtvmadotni8, 0xe600b12b) // vmadot3 v2,v0,v1,i8 //vmadot2 vmadot1
 RUAPU_INSTCODE(xsmtvfmadotf32, 0xea00012b) // vfmadot v2,v0,v0
 RUAPU_INSTCODE(xsmtvfwmadotf16, 0x9e00412b) // vfwmadot v2,v0,v0,f16
 RUAPU_INSTCODE(xsmtvmadothpi8, 0xf000012b) // vmadot.hp v2,v0,v0,i8
@@ -683,6 +681,9 @@ RUAPU_RVV_INSTCODE(zvknha, 16, 0xbe842277) // vsha2cl.vv v4, v8, v8 with SEW = 3
 RUAPU_RVV_INSTCODE(zvknhb, 24, 0xbe842277) // vsha2cl.vv v4, v8, v8 with SEW = 64
 RUAPU_RVV_INSTCODE(zvksed, 16, 0x8680a277) // vsm4k.vi v4, v8, 1 with SEW = 32
 RUAPU_RVV_INSTCODE(zvksh, 16, 0xae80a277) // vsm3c.vi v4, v8, 1 with SEW = 32
+
+RUAPU_RVV_INSTCODE(xsmtvmadoti8, 0, 0xe200312b) // vmadot v2,v0,v0,i8
+RUAPU_RVV_INSTCODE(xsmtvmadotni8, 0, 0xe600b12b) // vmadot3 v2,v0,v0,i8
 
 #undef RUAPU_RVV_INSTCODE
 #undef RUAPU_RV_TRAP
