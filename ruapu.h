@@ -622,8 +622,6 @@ RUAPU_INSTCODE(xtheadsync, 0x0180000b) // th.sync
 RUAPU_INSTCODE(xtheadvector, 0x32052557) // th.vext.x.v a0,v0,a0
 RUAPU_INSTCODE(xtheadvdot, 0x09757057, 0x8200600b) // vsetvli zero,a0,e32,mf2,tu,ma th.vmaqa.vv v0,v0,v0
 
-RUAPU_INSTCODE(xsmtvfmadotf32, 0xea00012b) // vfmadot v2,v0,v0
-
 RUAPU_INSTCODE(zve32x, 0x00f02573, 0x0d007557, 0x02840257) // vsetvli a0,zero,e32,m1,ta,ma + vadd.vv v4,v8,v8
 RUAPU_INSTCODE(zve32f, 0x00f02573, 0x0d007557, 0x02841257) // vsetvli a0,zero,e32,m1,ta,ma + vfadd.vv v4,v8,v8
 RUAPU_INSTCODE(zve64x, 0x00f02573, 0x0d807557, 0x02840257) // vsetvli a0,zero,e64,m1,ta,ma + vadd.vv v4,v8,v8
@@ -1020,7 +1018,6 @@ RUAPU_ISAENTRY(xsfvfwmaccqqq)
 RUAPU_ISAENTRY(xsfvqmaccdod)
 RUAPU_ISAENTRY(xsfvqmaccqoq)
 
-RUAPU_ISAENTRY(xsmtvfmadotf32)
 RUAPU_ISAENTRY(xsmtvfwmadotf16)
 RUAPU_ISAENTRY(xsmtvmadothpi4)
 RUAPU_ISAENTRY(xsmtvmadothpi8)

@@ -332,7 +332,6 @@ int main()
     PRINT_ISA_SUPPORT(xsfvqmaccdod)
     PRINT_ISA_SUPPORT(xsfvqmaccqoq)
 
-    PRINT_ISA_SUPPORT(xsmtvfmadotf32)
     PRINT_ISA_SUPPORT(xsmtvfwmadotf16)
     PRINT_ISA_SUPPORT(xsmtvmadothpi4)
     PRINT_ISA_SUPPORT(xsmtvmadothpi8)
