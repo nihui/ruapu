@@ -25,6 +25,14 @@ jobs:
       run: |
         clang main.c -o ruapu-clang
         ./ruapu-clang
+    - name: build-test-cpp
+      run: |
+        g++ -x c++ main.c -o ruapu-cpp
+        ./ruapu-cpp
+    - name: build-test-cpp-clang
+      run: |
+        clang++ -x c++ main.c -o ruapu-cpp-clang
+        ./ruapu-cpp-clang
     - uses: actions/setup-python@v7
       with:
         python-version: '3.10'
@@ -75,6 +83,10 @@ jobs:
       run: |
         clang main.c -o ruapu
         ./ruapu
+    - name: build-test-cpp
+      run: |
+        clang++ -x c++ main.c -o ruapu-cpp
+        ./ruapu-cpp
     - uses: actions/setup-python@v7
       with:
         python-version: '3.10'
@@ -119,6 +131,10 @@ jobs:
       run: |
         clang main.c -o ruapu
         ./ruapu
+    - name: build-test-cpp
+      run: |
+        clang++ -x c++ main.c -o ruapu-cpp
+        ./ruapu-cpp
     - uses: actions/setup-python@v7
       with:
         python-version: '3.10'
@@ -169,6 +185,15 @@ jobs:
       run: |
         gcc main.c -o ruapu-mingw.exe
         ./ruapu-mingw.exe
+    - name: build-test-cpp
+      run: |
+        cl.exe /TP /Fe: ruapu-cpp.exe main.c
+        .\ruapu-cpp.exe
+    - name: build-test-cpp-mingw
+      shell: bash
+      run: |
+        g++ -x c++ main.c -o ruapu-cpp-mingw.exe
+        ./ruapu-cpp-mingw.exe
     - uses: actions/setup-python@v7
       with:
         python-version: '3.10'
@@ -253,6 +278,14 @@ jobs:
       run: |
         clang main.c -o ruapu-clang
         ./ruapu-clang
+    - name: build-test-cpp
+      run: |
+        g++ -x c++ main.c -o ruapu-cpp
+        ./ruapu-cpp
+    - name: build-test-cpp-clang
+      run: |
+        clang++ -x c++ main.c -o ruapu-cpp-clang
+        ./ruapu-cpp-clang
     - uses: actions/setup-python@v7
       with:
         python-version: '3.10'
@@ -311,6 +344,15 @@ jobs:
       run: |
         gcc main.c -o ruapu-mingw.exe
         ./ruapu-mingw.exe
+    - name: build-test-cpp
+      run: |
+        cl.exe /TP /Fe: ruapu-cpp.exe main.c
+        .\ruapu-cpp.exe
+    - name: build-test-cpp-mingw
+      shell: bash
+      run: |
+        g++ -x c++ main.c -o ruapu-cpp-mingw.exe
+        ./ruapu-cpp-mingw.exe
     - uses: actions/setup-python@v7
       with:
         python-version: '3.13'
